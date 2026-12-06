@@ -1,6 +1,6 @@
 # GlowInk project state
 
-GlowInk is an offline native macOS menu bar utility for temporary glowing annotations. Phase 6 published version 1.0.0 under the MIT licence. The approved pen, renderer, overlay, toolbar, crosshair, and smart fade carry over.
+GlowInk is an offline native macOS menu bar utility for temporary glowing annotations. The project distributes GlowInk under the MIT licence. The current public release is 1.0.1. The approved pen, renderer, overlay, toolbar, crosshair, and smart fade carry over.
 
 ## Using GlowInk
 
@@ -34,10 +34,10 @@ All 28 tests passed on the M1 for the tagged release. Offscreen Retina rendering
 
 [macOS build and tests](https://github.com/priyanshu091/GlowInk/actions/workflows/macos.yml) runs on GitHub-hosted Apple Silicon with Xcode 16.2 and Swift 6.0.3. The release build and all 17 tests that can run without an interactive desktop passed on [PR #1](https://github.com/priyanshu091/GlowInk/pull/1) and in the [post-merge main run](https://github.com/priyanshu091/GlowInk/actions/runs/47671825365). Run the full suite locally for interactive desktop coverage.
 
-## 1.0.1 local candidate
+## 1.0.1 release
 
 One native AppKit colour panel now supplies custom colours to the shared pen settings. RGB, greyscale and Display P3 input use the renderer’s sRGB colour space. User colour selections restart the existing inactivity countdown and restore ink still fading. Active and completed strokes keep their captured appearances.
 
 Drawing panels accept hover events in Drawing Mode and restore the native crosshair after AppKit dispatch. The non-key panels retain click-through behavior when disabled. A full-screen cross-process probe reproduced the old arrow and verified the updated crosshair, toolbar arrow, and Escape restoration. The original custom colour failure on physical picker interaction was not reproduced independently.
 
-The 31-test release suite passed. The default Retina renderer measured 1.46 ms p95 and the eight-sample burst measured 8.36 ms p95 in the offscreen benchmark. Confirm physical mouse, trackpad and tablet cursor behavior, colour picker interaction, and the visible fade recovery before publication.
+[Version 1.0.1](https://github.com/priyanshu091/GlowInk/releases/tag/v1.0.1), build 6, ships the manually approved ARM64 packages from tagged commit `2d7c5dd`. The 31-test local release suite passed, including an 8.64 ms p95 eight-sample offscreen Retina benchmark. The [release PR](https://github.com/priyanshu091/GlowInk/pull/2) passed all 18 [hosted tests](https://github.com/priyanshu091/GlowInk/actions/runs/47701004003).

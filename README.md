@@ -4,15 +4,15 @@
 
 GlowInk brings the temporary glowing laser pen experience of iPad note-taking apps to macOS. Draw directly over ordinary app windows, keep annotations visible while writing, and let them disappear together after a customisable timeout.
 
-[**Download GlowInk 1.0.0 for Apple Silicon**](https://github.com/priyanshu091/GlowInk/releases/tag/v1.0.0) · [Website](https://priyanshu091.github.io/GlowInk/) · [Report a bug](https://github.com/priyanshu091/GlowInk/issues/new?template=bug-report.yml)
+[**Download GlowInk 1.0.1 for Apple Silicon**](https://github.com/priyanshu091/GlowInk/releases/tag/v1.0.1) · [Website](https://priyanshu091.github.io/GlowInk/) · [Report a bug](https://github.com/priyanshu091/GlowInk/issues/new?template=bug-report.yml)
 
 Use it to point at a slide, circle a figure in a PDF, or mark up a shared screen during online teaching. The glowing strokes work as a temporary macOS screen highlighter or presentation laser pointer. GlowInk gives MacBook users a system-wide version of the temporary laser pen found in iPad note-taking apps. Your annotations float above live windows and leave the original document untouched.
 
 ## Download and install
 
-GlowInk 1.0.0 supports **macOS 14 or later on Apple Silicon (ARM64)**.
+GlowInk 1.0.1 supports **macOS 14 or later on Apple Silicon (ARM64)**.
 
-1. Download the DMG or ZIP and `SHA256SUMS.txt` from the [release](https://github.com/priyanshu091/GlowInk/releases/tag/v1.0.0). In the download folder run `shasum -a 256 <downloaded-filename>` and compare it with the line for that file.
+1. Download the DMG or ZIP and `SHA256SUMS.txt` from the [release](https://github.com/priyanshu091/GlowInk/releases/tag/v1.0.1). In the download folder run `shasum -a 256 <downloaded-filename>` and compare it with the line for that file.
 2. Open the DMG and drag GlowInk to Applications, or extract the ZIP and move GlowInk there.
 3. The packages are **ad-hoc signed and lack Apple notarisation**. macOS may block a downloaded copy. Build from trusted source below, or follow Apple’s guidance only if you trust the download and have verified its checksum. Keep Gatekeeper and SIP enabled. [Apple’s app security guidance](https://support.apple.com/en-us/102445)
 
