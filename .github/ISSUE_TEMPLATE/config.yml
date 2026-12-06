@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and discussion
+    url: https://github.com/priyanshu091/GlowInk/discussions
+    about: Ask about settings, workflows, and compatibility.
+  - name: Report a vulnerability privately
+    url: https://github.com/priyanshu091/GlowInk/security/advisories/new
+    about: Share sensitive security details with the maintainer.

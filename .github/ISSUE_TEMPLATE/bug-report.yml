@@ -1,0 +1,36 @@
+name: Bug report
+description: Report an installation, overlay, input, or drawing problem
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Installation or launch
+        - Drawing lag or rendering
+        - Pen tablet or other input
+        - Keyboard shortcuts
+        - Overlay or full-screen apps
+        - Timeout or fade
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: GlowInk version, macOS version, Mac and input device
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include relevant display, timeout, input, or shortcut settings. Omit private content.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual result
+    validations:
+      required: true

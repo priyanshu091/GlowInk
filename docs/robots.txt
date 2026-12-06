@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://priyanshu091.github.io/GlowInk/sitemap.xml
