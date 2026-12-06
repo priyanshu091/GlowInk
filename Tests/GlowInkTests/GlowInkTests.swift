@@ -6,6 +6,52 @@ import Testing
 @MainActor
 struct GlowInkTests {
     @Test
+    func nativeCustomColoursRenderAndSurviveHistoryAndReload() throws {
+        let suite = "GlowInk.CustomColour.\(UUID())"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let preferences = AppearancePreferences(defaults: defaults)
+        let pen = PenSettings(preferences: preferences)
+        let renderer = LaserRenderer()
+        renderer.setBackingScale(2)
+        let raster = try RasterProbe()
+        let red = CGPoint(x: 40, y: 50)
+        let custom = CGPoint(x: 110, y: 50)
+
+        _ = renderer.begin(at: red, appearance: pen.appearance)
+        let teal = try #require(LaserColor(native: NSColor(srgbRed: 0.18, green: 0.76, blue: 0.58, alpha: 1)))
+        pen.selectColour(teal)
+        renderer.finish()
+        _ = renderer.begin(at: custom, appearance: pen.appearance)
+        renderer.finish()
+        raster.render(renderer)
+
+        let redCore = raster.pixel(x: 40, y: 50)
+        let body = raster.pixel(x: 111.25, y: 50)
+        let glow = raster.pixel(x: 115, y: 50)
+        let core = raster.pixel(x: 110, y: 50)
+        #expect(redCore.red > redCore.green && redCore.red >= 240)
+        #expect(body.green > body.blue && body.blue > body.red && body.alpha == 255)
+        #expect(glow.alpha > 0 && glow.alpha < body.alpha && glow.green > glow.blue && glow.blue > glow.red)
+        #expect(min(core.red, core.green, core.blue) > 215)
+        _ = renderer.undo()
+        raster.render(renderer)
+        #expect(raster.pixel(x: 40, y: 50) == redCore)
+        #expect(raster.pixel(x: 110, y: 50).alpha == 0)
+        _ = renderer.redo()
+        raster.render(renderer)
+        #expect(raster.pixel(x: 110, y: 50) == core)
+        #expect(raster.pixel(x: 111.25, y: 50) == body)
+        #expect(PenSettings(preferences: preferences).appearance.color == teal)
+
+        let gray = try #require(LaserColor(native: NSColor(white: 0.5, alpha: 1)))
+        #expect(abs(gray.red - gray.green) < 0.0001 && abs(gray.green - gray.blue) < 0.0001)
+        let p3 = try #require(LaserColor(native: NSColor(displayP3Red: 0.1, green: 0.8, blue: 0.3, alpha: 1)))
+        #expect(p3.green > p3.blue && p3.blue > p3.red)
+        #expect([p3.red, p3.green, p3.blue].allSatisfy { (0...1).contains($0) })
+    }
+
+    @Test
     func dotAndThreeLaserLayers() throws {
         let renderer = LaserRenderer()
         renderer.setBackingScale(2)

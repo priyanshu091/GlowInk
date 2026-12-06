@@ -130,6 +130,61 @@ struct InkLifetimeTests {
     }
 
     @Test
+    func overlayFadesAcrossDisplaysAndRecoversOnColourSelection() throws {
+        _ = NSApplication.shared
+        let clock = ScheduleProbe()
+        let timer = InkLifetime(schedule: clock.schedule, now: { clock.now })
+        let suite = "GlowInk.ColourActivity.\(UUID())"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let drawing = DrawingSettings(defaults: defaults)
+        let pen = PenSettings(preferences: AppearancePreferences(defaults: defaults))
+        let overlay = OverlayController(settings: pen, drawingSettings: drawing, lifetime: timer)
+        defer { overlay.synchronizeDisplays([]) }
+        overlay.synchronizeDisplays([
+            .init(id: 911, frame: CGRect(x: 0, y: 0, width: 220, height: 140), scale: 2),
+            .init(id: 912, frame: CGRect(x: 220, y: 0, width: 220, height: 140), scale: 2)
+        ])
+        let layers = try [911, 912].map { id in
+            try #require(overlay.panel(for: UInt32(id))?.contentView?.layer)
+        }
+        pen.selectColour(.laserRed)
+        #expect(!overlay.isDrawingMode && clock.active == 0)
+        overlay.setDrawingMode(true)
+        overlay.beginStroke(at: CGPoint(x: 90, y: 70))
+        overlay.finishStroke()
+        clock.fire(0)
+        #expect(timer.isFading && layers.allSatisfy { $0.opacity == 0 })
+        pen.appearance.color = LaserColor(0x518262)
+        #expect(timer.isFading && clock.delays.count == 2)
+        pen.selectColour(pen.appearance.color)
+        #expect(overlay.hasInk && !timer.isFading && clock.active == 1 && clock.delays.last == 3.5)
+        #expect(layers.allSatisfy { $0.opacity == 1 && $0.animation(forKey: "inkFade") == nil })
+        clock.fire(1)
+        #expect(overlay.hasInk && clock.active == 1)
+
+        let blue = try #require(LaserColor(native: NSColor(srgbRed: 0.12, green: 0.45, blue: 0.90, alpha: 1)))
+        pen.selectColour(blue)
+        pen.selectColour(.white)
+        #expect(clock.active == 1)
+        overlay.beginStroke(at: CGPoint(x: 290, y: 70))
+        pen.selectColour(blue)
+        #expect(clock.active == 0)
+        overlay.finishStroke()
+        #expect(clock.active == 1 && clock.delays.last == 3.5)
+        clock.fire(clock.delays.count - 1)
+        clock.fire(clock.delays.count - 1)
+        #expect(!overlay.hasInk && clock.active == 0 && overlay.isDrawingMode)
+        pen.selectColour(.laserRed)
+        #expect(!overlay.hasInk && clock.active == 0)
+        drawing.selectTimeout(nil)
+        overlay.beginStroke(at: CGPoint(x: 90, y: 90))
+        overlay.finishStroke()
+        pen.selectColour(blue)
+        #expect(overlay.hasInk && clock.active == 0)
+    }
+
+    @Test
     func shortTimeoutCapsFadeAndLateCallbacksUseOriginalDeadline() {
         let scheduler = ScheduleProbe()
         let timer = InkLifetime(schedule: scheduler.schedule, now: { scheduler.now })

@@ -23,7 +23,7 @@ final class OverlayController {
         @MainActor
         init(display: Display, controller: OverlayController) {
             view = OverlayView(controller: controller)
-            panel = OverlayPanel(frame: display.frame)
+            panel = OverlayPanel(frame: display.frame, controller: controller)
             panel.contentView = view
             update(display)
         }
@@ -43,11 +43,11 @@ final class OverlayController {
 
         @MainActor
         func show(drawing: Bool) {
+            panel.acceptsMouseMovedEvents = drawing
+            panel.ignoresMouseEvents = !drawing
             if drawing || view.renderer.hasInk {
                 if !panel.isVisible { panel.orderFrontRegardless() }
-                panel.ignoresMouseEvents = !drawing
             } else {
-                panel.ignoresMouseEvents = true
                 if panel.isVisible { panel.orderOut(nil) }
             }
         }
@@ -76,6 +76,12 @@ final class OverlayController {
         self.settings = settings
         self.drawingSettings = drawingSettings
         self.lifetime = lifetime
+        settings.onColourSelection = { [weak self] in
+            guard let self else { return }
+            lifetime.expireIfDue()
+            restartTimeout()
+        }
+        settings.onColourPanelWindowChange = { [weak self] in self?.refreshCursorAfterWindowChange() }
         drawingSettings.onChange = { [weak self] in self?.restartTimeout() }
         lifetime.onOpacity = { [weak self] duration in self?.setInkFade(duration) }
         lifetime.onExpire = { [weak self] in
@@ -110,7 +116,10 @@ final class OverlayController {
         isDrawingMode = enabled
         if !enabled {
             // Restore click-through before finishing a gesture.
-            for surface in surfaces.values { surface.panel.ignoresMouseEvents = true }
+            for surface in surfaces.values {
+                surface.panel.ignoresMouseEvents = true
+                surface.panel.acceptsMouseMovedEvents = false
+            }
             if drawingSettings.preferences.clearOnExit {
                 clear()
             } else {
@@ -136,13 +145,25 @@ final class OverlayController {
         if isDrawingMode {
             let hit = NSWindow.windowNumber(at: point, belowWindowWithWindowNumber: 0)
             if surfaces.values.contains(where: { $0.panel.windowNumber == hit }) {
-                if !ownsCrosshair || NSCursor.current != .crosshair { NSCursor.crosshair.set() }
-                ownsCrosshair = true
+                applyDrawingCursor()
                 return
             }
         }
         if ownsCrosshair, NSCursor.current == .crosshair { NSCursor.arrow.set() }
         ownsCrosshair = false
+    }
+
+    func applyDrawingCursor() {
+        NSCursor.crosshair.set()
+        ownsCrosshair = true
+    }
+
+    func refreshCursorDuringDrag(at point: CGPoint, crossedDisplayBoundary: Bool) {
+        // The overlay captures the drag after mouse-down. Tracking events
+        // restore ownership at window boundaries without a hit test per sample.
+        if crossedDisplayBoundary || !ownsCrosshair || NSCursor.current != .crosshair {
+            refreshCursor(at: point)
+        }
     }
 
     func beginStroke(at screenPoint: CGPoint) {
@@ -253,7 +274,11 @@ final class OverlayController {
 }
 
 private final class OverlayPanel: NSPanel {
-    init(frame: CGRect) {
+    private weak var controller: OverlayController?
+    private var dragInsidePanel = true
+
+    init(frame: CGRect, controller: OverlayController) {
+        self.controller = controller
         super.init(contentRect: frame, styleMask: [.borderless, .nonactivatingPanel],
                    backing: .buffered, defer: false)
         title = "GlowInk Overlay"
@@ -271,6 +296,29 @@ private final class OverlayPanel: NSPanel {
 
     override var canBecomeKey: Bool { false }
     override var canBecomeMain: Bool { false }
+
+    override func sendEvent(_ event: NSEvent) {
+        super.sendEvent(event)
+        // NSCursor.current is local to this app. Reassert after AppKit dispatch
+        // in a non-key panel, where the foreground app may set the system cursor.
+        guard controller?.isDrawingMode == true else { return }
+        switch event.type {
+        case .mouseMoved:
+            // Unlike a captured drag, a moved event is delivered to the
+            // window under the pointer. WindowServer already routed this hit.
+            controller?.applyDrawingCursor()
+        case .leftMouseDown, .leftMouseUp:
+            dragInsidePanel = true
+            controller?.refreshCursor(at: convertPoint(toScreen: event.locationInWindow))
+        case .leftMouseDragged:
+            let point = convertPoint(toScreen: event.locationInWindow)
+            let inside = frame.contains(point)
+            controller?.refreshCursorDuringDrag(at: point, crossedDisplayBoundary: inside != dragInsidePanel)
+            dragInsidePanel = inside
+        default:
+            break
+        }
+    }
 
     override func constrainFrameRect(_ frameRect: NSRect, to screen: NSScreen?) -> NSRect { frameRect }
 }
@@ -304,13 +352,8 @@ private final class OverlayView: LaserSurfaceView {
 
     override func mouseExited(with event: NSEvent) { controller?.refreshCursor() }
 
-    override func mouseMoved(with event: NSEvent) {
-        if NSCursor.current != .crosshair { controller?.refreshCursor() }
-    }
-
     override func mouseDown(with event: NSEvent) {
         guard let point = window?.convertPoint(toScreen: event.locationInWindow) else { return }
-        controller?.refreshCursor(at: point)
         controller?.beginStroke(at: point)
     }
 

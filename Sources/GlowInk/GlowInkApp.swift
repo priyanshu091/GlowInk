@@ -57,7 +57,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
         shortcuts.start()
         shortcuts.onChange = { [weak self] in self?.updateMenu() }
         toolbar.install(pen: settings, shortcuts: shortcuts) { [weak self] action in self?.perform(action) }
-        NSColorPanel.shared.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.mainMenuWindow)) + 1)
         overlay.onStateChange = { [weak self] in
             guard let self else { return }
             if !overlay.isDrawingMode { shortcuts.captureEscape(false) }

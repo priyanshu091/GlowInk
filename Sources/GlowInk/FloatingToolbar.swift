@@ -160,7 +160,7 @@ private struct ToolbarContents: View {
 
             divider
             ForEach(presets, id: \.0) { name, color in
-                Button { pen.appearance.color = color } label: {
+                Button { pen.selectColour(color) } label: {
                     Circle().fill(Color(.sRGB, red: color.red, green: color.green, blue: color.blue))
                         .frame(width: 12, height: 12)
                         .padding(3)
@@ -174,9 +174,7 @@ private struct ToolbarContents: View {
                 .accessibilityLabel(name)
                 .accessibilityAddTraits(pen.appearance.color == color ? .isSelected : [])
             }
-            ColorPicker("Custom laser colour", selection: customColor, supportsOpacity: false)
-                .labelsHidden()
-                .help("Custom laser colour")
+            CustomPenColourButton(settings: pen)
 
             Menu {
                 ForEach([1.0, 2, 4.5, 6, 9, 12, 15], id: \.self) { width in
@@ -244,17 +242,6 @@ private struct ToolbarContents: View {
         .disabled(!enabled)
         .help(action.shortcut.map { shortcuts.tooltip(for: $0, title: label) } ?? label)
         .accessibilityLabel(label)
-    }
-
-    private var customColor: Binding<Color> {
-        Binding {
-            let color = pen.appearance.color
-            return Color(.sRGB, red: color.red, green: color.green, blue: color.blue)
-        } set: { value in
-            guard let rgb = NSColor(value).usingColorSpace(.sRGB) else { return }
-            pen.appearance.color = LaserColor(red: rgb.redComponent, green: rgb.greenComponent, blue: rgb.blueComponent)
-                .normalized
-        }
     }
 }
 
