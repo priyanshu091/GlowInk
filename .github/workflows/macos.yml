@@ -19,8 +19,12 @@ jobs:
   build:
     runs-on: macos-15
     timeout-minutes: 12
+    env:
+      # Match the Swift 6.0 toolchain used for the v1.0.0 release.
+      DEVELOPER_DIR: /Applications/Xcode_16.2.app/Contents/Developer
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: swift --version
       - run: swift build -c release -j 3
       - name: Run tests that do not require an interactive desktop
         run: swift test -c release --disable-xctest -j 3 --skip 'OverlayTests|overlayFadesAcrossDisplays|appKitMouseEventsReachCanvasAndHistoryControls|appKitViewRedrawsDamagedArea'
