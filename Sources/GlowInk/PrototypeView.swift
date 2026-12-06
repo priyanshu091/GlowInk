@@ -18,10 +18,24 @@ enum CanvasBackground: String, CaseIterable {
 @MainActor
 final class PenSettings: ObservableObject {
     @Published var appearance: LaserAppearance {
-        didSet { preferences.save(appearance) }
+        didSet {
+            guard appearance != oldValue else { return }
+            preferences.save(appearance)
+            if appearance.color != oldValue.color { activeColourPicker?.synchronizeIfVisible(appearance.color) }
+        }
     }
 
     private let preferences: AppearancePreferences
+    private var activeColourPicker: PenColourPicker?
+    var onColourSelection: (() -> Void)?
+    var onColourPanelWindowChange: (() -> Void)?
+
+    var colourPicker: PenColourPicker {
+        if let activeColourPicker { return activeColourPicker }
+        let picker = PenColourPicker(settings: self)
+        activeColourPicker = picker
+        return picker
+    }
 
     init(preferences: AppearancePreferences = AppearancePreferences()) {
         self.preferences = preferences
@@ -29,6 +43,12 @@ final class PenSettings: ObservableObject {
     }
 
     func reset() { appearance = .standard }
+
+    func selectColour(_ colour: LaserColor) {
+        let colour = colour.normalized
+        if appearance.color != colour { appearance.color = colour }
+        onColourSelection?()
+    }
 }
 
 struct PrototypeView: View {
@@ -137,7 +157,7 @@ struct PrototypeView: View {
             HStack(spacing: 5) {
                 ForEach(ColorPreset.allCases, id: \.self) { preset in
                     Button {
-                        settings.appearance.color = preset.color
+                        settings.selectColour(preset.color)
                     } label: {
                         Circle()
                             .fill(preset.color.swiftUIColor)
@@ -157,9 +177,7 @@ struct PrototypeView: View {
                     .help(preset.rawValue)
                 }
                 Spacer(minLength: 0)
-                ColorPicker("Custom laser colour", selection: customColor, supportsOpacity: false)
-                    .labelsHidden()
-                    .help("Choose a custom colour")
+                CustomPenColourButton(settings: settings)
             }
         }
     }
@@ -208,17 +226,6 @@ struct PrototypeView: View {
                 .controlSize(.small)
                 .accessibilityValue(unit.label(value.wrappedValue))
         }
-    }
-
-    private var customColor: Binding<Color> {
-        Binding(
-            get: { settings.appearance.color.swiftUIColor },
-            set: { newValue in
-                guard let rgb = NSColor(newValue).usingColorSpace(.sRGB) else { return }
-                settings.appearance.color = LaserColor(red: rgb.redComponent, green: rgb.greenComponent,
-                                                       blue: rgb.blueComponent).normalized
-            }
-        )
     }
 
     private enum ColorPreset: String, CaseIterable {

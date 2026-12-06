@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1
+
+- Route both custom colour controls through one native colour panel. Subsequent strokes use the saved colour for the body, glow and core. Existing strokes keep their own colours.
+- Restore crosshair routing for non-activating drawing windows, including mouse movement and dragging.
+- Restart the shared inactivity countdown on intentional colour selection and recover ink that is still fading.
+
 ## 1.0.0
 
 - Added configurable global shortcuts, conflict feedback, per-action and all-shortcut resets, and dynamic toolbar and menu labels.

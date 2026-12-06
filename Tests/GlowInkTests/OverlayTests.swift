@@ -175,14 +175,26 @@ struct OverlayTests {
         let drawingPanel = try #require(overlay.panel(for: display.id))
         let drawingPoint = CGPoint(x: point.x, y: point.y - 75)
         #expect(window(at: drawingPoint, settlesOn: drawingPanel.windowNumber) == drawingPanel.windowNumber)
-        overlay.refreshCursor(at: drawingPoint)
+        let local = drawingPanel.convertPoint(fromScreen: drawingPoint)
+        let move = try #require(NSEvent.mouseEvent(with: .mouseMoved, location: local, modifierFlags: [],
+                                                  timestamp: 0, windowNumber: drawingPanel.windowNumber,
+                                                  context: nil, eventNumber: 1, clickCount: 0, pressure: 0))
+        let drag = try #require(NSEvent.mouseEvent(with: .leftMouseDragged, location: local, modifierFlags: [],
+                                                  timestamp: 0, windowNumber: drawingPanel.windowNumber,
+                                                  context: nil, eventNumber: 2, clickCount: 1, pressure: 1))
+        #expect(drawingPanel.acceptsMouseMovedEvents && !drawingPanel.canBecomeKey)
+        NSCursor.arrow.set()
+        drawingPanel.sendEvent(move)
+        #expect(NSCursor.current == .crosshair)
+        NSCursor.arrow.set()
+        drawingPanel.sendEvent(drag)
         #expect(NSCursor.current == .crosshair)
         overlay.refreshCursor(at: point)
         #expect(NSCursor.current == .arrow)
         overlay.refreshCursor(at: drawingPoint)
         #expect(NSCursor.current == .crosshair)
         overlay.setDrawingMode(false)
-        #expect(NSCursor.current == .arrow)
+        #expect(NSCursor.current == .arrow && !drawingPanel.acceptsMouseMovedEvents)
         overlay.setDrawingMode(true)
         toolbar.drag(to: CGPoint(x: screen.visibleFrame.maxX + 100, y: screen.visibleFrame.maxY + 100),
                      persist: true)
@@ -198,6 +210,35 @@ struct OverlayTests {
         #expect(!panel.isVisible && !settings.toolbarVisible)
         toolbar.show(true)
         #expect(panel.isVisible && settings.toolbarVisible)
+    }
+
+    @Test
+    func nativeColourPanelDispatchesSelectionAndIgnoresSynchronization() throws {
+        _ = NSApplication.shared
+        let suite = "GlowInk.NativePanel.\(UUID())"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let pen = PenSettings(preferences: AppearancePreferences(defaults: defaults))
+        let picker = pen.colourPicker
+        var selections = 0
+        pen.onColourSelection = { selections += 1 }
+        picker.open()
+        let panel = NSColorPanel.shared
+        defer {
+            panel.close()
+            panel.setTarget(nil)
+            panel.setAction(nil)
+            panel.delegate = nil
+        }
+        #expect(panel.isVisible && panel.isContinuous && !panel.showsAlpha)
+        #expect(selections == 0)
+        panel.color = NSColor(displayP3Red: 0.16, green: 0.74, blue: 0.38, alpha: 1)
+        let selected = try #require(LaserColor(native: panel.color))
+        let beforeAction = selections
+        #expect(NSApp.sendAction(#selector(PenColourPicker.colourSelected(_:)), to: picker, from: panel))
+        #expect(selections == beforeAction + 1 && pen.appearance.color == selected)
+        pen.appearance.color = .white
+        #expect(selections == beforeAction + 1 && LaserColor(native: panel.color) == .white)
     }
 
     private func window(at point: CGPoint, settlesOn expected: Int) -> Int {
