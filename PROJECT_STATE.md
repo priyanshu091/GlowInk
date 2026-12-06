@@ -28,4 +28,8 @@ All 28 tests passed on the M1 for the tagged release. Offscreen Retina rendering
 
 ## Release and maintenance
 
-[Version 1.0.0](https://github.com/priyanshu091/GlowInk/releases/tag/v1.0.0) includes arm64 ZIP, DMG, and checksums. Both downloads were fetched and verified against the local build from the tagged commit. The [GitHub Pages site](https://priyanshu091.github.io/GlowInk/) is deployed. Private security reporting, Issues, and Discussions are enabled. The build-and-test workflow is prepared locally pending GitHub workflow permission. Static site source is in `docs/` and the AppKit shortcut capture is in `docs/assets/`. Real desktop and tablet checks, login-item registration, and remaining demo clips are manual. Keep the native M1 benchmark separate from hosted CI.
+[Version 1.0.0](https://github.com/priyanshu091/GlowInk/releases/tag/v1.0.0) includes arm64 ZIP, DMG, and checksums. Both downloads were fetched and verified against the local build from the tagged commit. The [GitHub Pages site](https://priyanshu091.github.io/GlowInk/) is deployed. Private security reporting, Issues, and Discussions are enabled. Static site source is in `docs/` and the AppKit shortcut capture is in `docs/assets/`. Real desktop and tablet checks, login-item registration, and remaining demo clips are manual. Keep the native M1 benchmark separate from hosted CI.
+
+## Continuous integration
+
+[macOS build and tests](https://github.com/priyanshu091/GlowInk/actions/workflows/macos.yml) runs on GitHub-hosted Apple Silicon with Xcode 16.2 and Swift 6.0.3. The release build and all 17 tests that can run without an interactive desktop passed on [PR #1](https://github.com/priyanshu091/GlowInk/pull/1) and in the [post-merge main run](https://github.com/priyanshu091/GlowInk/actions/runs/47671825365). Run the full suite locally for interactive desktop coverage.
