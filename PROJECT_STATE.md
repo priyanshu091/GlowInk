@@ -1,6 +1,6 @@
 # GlowInk project state
 
-GlowInk is an offline native macOS menu bar utility for temporary glowing annotations. Phase 6 prepares the 1.0.0 public release under the MIT licence and a GitHub Pages site. The approved pen, renderer, overlay, toolbar, crosshair, and smart fade carry over.
+GlowInk is an offline native macOS menu bar utility for temporary glowing annotations. Phase 6 published version 1.0.0 under the MIT licence. The approved pen, renderer, overlay, toolbar, crosshair, and smart fade carry over.
 
 ## Using GlowInk
 
@@ -24,8 +24,8 @@ open ./GlowInk.app
 
 Quit a running copy before shortcut tests. The ARM64 app targets macOS 14+. The local app and versioned archives in `dist/` are ad-hoc signed. No Developer ID identity was available and Apple notarisation was not submitted. ZIP and DMG checksums, embedded signatures, icon, and ARM64 executable were verified.
 
-Twenty-eight tests passed on the M1, including rebind, duplicate detection, rollback, persistence, menu updates, Quick Start, Help, About, and drawing regressions. Offscreen Retina rendering measured 1.45 ms p95 at defaults, 4.66 ms p95 at maximum width and radius, and 8.83 ms p95 for the eight-sample burst.
+All 28 tests passed on the M1 for the tagged release. Offscreen Retina rendering measured 1.46 ms p95 at defaults, 4.75 ms p95 at maximum width and radius, and 8.76 ms p95 for the eight-sample burst.
 
 ## Release and maintenance
 
-[Release notes](RELEASE_NOTES.md) describe the ad-hoc signing status and system requirements. Static site source is in `docs/` and the AppKit shortcut capture is in `docs/assets/`. Real desktop and tablet checks, login-item registration, and remaining demo clips are manual. Keep the native M1 benchmark separate from hosted CI.
+[Version 1.0.0](https://github.com/priyanshu091/GlowInk/releases/tag/v1.0.0) includes arm64 ZIP, DMG, and checksums. Both downloads were fetched and verified against the local build from the tagged commit. The [GitHub Pages site](https://priyanshu091.github.io/GlowInk/) is deployed. Private security reporting, Issues, and Discussions are enabled. The build-and-test workflow is prepared locally pending GitHub workflow permission. Static site source is in `docs/` and the AppKit shortcut capture is in `docs/assets/`. Real desktop and tablet checks, login-item registration, and remaining demo clips are manual. Keep the native M1 benchmark separate from hosted CI.
