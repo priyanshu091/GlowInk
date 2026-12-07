@@ -8,7 +8,7 @@ GlowInk is a free, open-source, iPad-style glowing laser pen for macOS. Use a mo
 
 I wanted to use the iPad’s glowing laser pen to explain PDFs and slides on my MacBook with a graphics tablet. I tried DrawPen and other Mac annotation apps, then built GlowInk with help from Codex to get the temporary ink behaviour I wanted. The original document stays untouched. [Draw over a PDF on Mac](https://priyanshu091.github.io/GlowInk/draw-over-pdf.html)
 
-[**Watch the 17-second renderer demo**](https://priyanshu091.github.io/GlowInk/#demo) to see the shared fade and recovery on a sample slide. The clip uses GlowInk’s actual renderer and timer in an offscreen demo.
+[**Watch the 17-second renderer demo**](https://priyanshu091.github.io/GlowInk/demo.html) to see the shared fade and recovery on a sample slide. The clip uses GlowInk’s actual renderer and timer in an offscreen demo.
 
 ## Download and install
 

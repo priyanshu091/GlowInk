@@ -45,3 +45,5 @@ Drawing panels accept hover events in Drawing Mode and restore the native crossh
 ## Launch preparation
 
 The launch documentation adds a PDF annotation walkthrough, tablet compatibility guidance, native renderer and timer demo, and an updated sitemap. The demo is rendered offscreen on a neutral sample slide. Capturing the live overlay requires macOS Screen Recording access. Community research, post drafts, and the promotion report are in ignored `release-drafts/`.
+
+The [demo watch page](https://priyanshu091.github.io/GlowInk/demo.html) includes a timestamped description and VideoObject metadata for the 17-second clip. The linked PDF walkthrough includes a graphics-tablet compatibility check. Local HTTP checks passed for canonical URLs, internal links, assets, sitemap entries, and structured data. Search indexing and independent citations remain unverified.
