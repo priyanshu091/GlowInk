@@ -2,11 +2,13 @@
 
 <img src="docs/assets/glowink-icon.png" width="96" height="96" alt="GlowInk app icon">
 
-GlowInk brings the temporary glowing laser pen experience of iPad note-taking apps to macOS. Draw directly over ordinary app windows, keep annotations visible while writing, and let them disappear together after a customisable timeout.
+GlowInk is a free, open-source, iPad-style glowing laser pen for macOS. Use a mouse, trackpad, or compatible pen tablet to draw over your open apps. The whole set of marks stays visible as you keep drawing, then fades together when you pause. Start a stroke during the fade to bring the remaining ink back.
 
 [**Download GlowInk 1.0.1 for Apple Silicon**](https://github.com/priyanshu091/GlowInk/releases/tag/v1.0.1) · [Website](https://priyanshu091.github.io/GlowInk/) · [Report a bug](https://github.com/priyanshu091/GlowInk/issues/new?template=bug-report.yml)
 
-Use it to point at a slide, circle a figure in a PDF, or mark up a shared screen during online teaching. The glowing strokes work as a temporary macOS screen highlighter or presentation laser pointer. GlowInk gives MacBook users a system-wide version of the temporary laser pen found in iPad note-taking apps. Your annotations float above live windows and leave the original document untouched.
+I wanted to use the iPad’s glowing laser pen to explain PDFs and slides on my MacBook with a graphics tablet. I tried DrawPen and other Mac annotation apps, then built GlowInk with help from Codex to get the temporary ink behaviour I wanted. The original document stays untouched. [Draw over a PDF on Mac](https://priyanshu091.github.io/GlowInk/draw-over-pdf.html)
+
+[**Watch the 17-second renderer demo**](https://priyanshu091.github.io/GlowInk/#demo) to see the shared fade and recovery on a sample slide. The clip uses GlowInk’s actual renderer and timer in an offscreen demo.
 
 ## Download and install
 
@@ -67,8 +69,9 @@ Quit a running copy before running the shortcut tests so the test process can re
 
 - **Is there a free glowing laser pointer for Mac?** GlowInk is a free, open-source screen annotation app with an iPad-style glowing laser pen for Apple Silicon Macs.
 - **Can I draw directly over any application?** You can draw over ordinary windows without importing a document. Protected macOS surfaces and some full-screen configurations can limit overlays.
-- **Can I customise how long ink stays visible?** Set 1–60 seconds, including the fade, or choose Unlimited. Pressing down during a fade restores ink that is still present.
+- **Can I customise how long ink stays visible?** Set 1–60 seconds, including the fade, or choose Unlimited. A new stroke or intentional colour selection restores ink that is still fading and restarts the countdown.
 - **Is it like the temporary laser pen in Goodnotes or Notability?** It provides a similar temporary pointer workflow for Mac presentations and teaching. GlowInk is an independent project.
+- **Can I use a Wacom or XP-Pen tablet?** A tablet must send standard macOS pointer and drag events. Compatibility varies by model and driver. If it does not draw, check whether a mouse works and share the tablet model, driver version, and macOS version in a bug report.
 - **Will it run on my MacBook?** This release is ARM64 and requires macOS 14 or later.
 
 ## Contributing and licence

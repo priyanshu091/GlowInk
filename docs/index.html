@@ -36,13 +36,13 @@
       <div>
         <p class="eyebrow">Native screen annotation</p>
         <h1 id="title">The glowing laser pen your Mac was missing.</h1>
-        <p class="lede">Draw over ordinary macOS windows with iPad-style glowing ink. Your marks stay while you write and fade away together when you pause.</p>
+        <p class="lede">GlowInk is a free, open-source laser pen for macOS. Draw over ordinary Mac windows with a mouse, trackpad, or compatible pen tablet. Your marks stay while you write and fade together when you pause.</p>
         <div class="actions">
           <a class="button primary" href="https://github.com/priyanshu091/GlowInk/releases/download/v1.0.1/GlowInk-1.0.1-macOS-arm64.dmg">Download for macOS</a>
           <a class="button secondary" href="https://github.com/priyanshu091/GlowInk">View on GitHub ↗</a>
         </div>
         <p class="compat">macOS 14+ · Apple Silicon · Free under the MIT licence</p>
-        <a class="fine" href="#install">Signing and installation details ↓</a>
+        <a class="fine" href="#demo">Watch the fade and recovery demo ↓</a>
       </div>
       <div class="icon-stage"><img src="assets/glowink-icon.png" alt="GlowInk app icon: a bright red laser stroke over a dark rounded tile" width="256" height="256"></div>
     </section>
@@ -51,11 +51,24 @@
       <p class="eyebrow">Temporary by design</p>
       <h2 id="how-title">Draw. Pause. Pick up where you left off.</h2>
       <div class="cards">
-        <article><h3>Draw over your apps</h3><p>Circle a point in a PDF, underline a detail in a slide, or guide a class through a shared screen. GlowInk leaves the original document untouched.</p></article>
+        <article><h3>Draw over your apps</h3><p>Circle a point in a PDF, underline a detail in a slide, or guide a class through a shared screen. GlowInk leaves the original document untouched. <a href="draw-over-pdf.html">Draw over a PDF in Preview</a>.</p></article>
         <article><h3>Control the fade</h3><p>Every completed stroke starts one shared countdown. At the default setting, ink starts fading at 3.5 seconds and disappears at 5 seconds.</p></article>
-        <article><h3>Bring fading ink back</h3><p>Press down during the fade to restore the remaining ink immediately. Finish the new stroke to start a fresh countdown.</p></article>
+        <article><h3>Bring fading ink back</h3><p>Press down during the fade to restore the remaining ink immediately. Finish the new stroke to start a fresh countdown. Selecting a pen colour also restores ink that is still fading.</p></article>
       </div>
       <p class="note">Choose 1–60 seconds or Unlimited. The floating toolbar lets you switch modes, adjust colour and thickness, undo, redo, and clear. Settings controls glow, the bright inner core, and opacity.</p>
+    </section>
+
+    <section id="demo" class="section" aria-labelledby="demo-title">
+      <h2 id="demo-title">See the ink fade and come back</h2>
+      <figure class="demo">
+        <video controls playsinline preload="none" width="960" height="640"
+               poster="assets/glowink-renderer-demo-poster.jpg"
+               aria-describedby="demo-caption">
+          <source src="assets/glowink-renderer-demo.mp4" type="video/mp4">
+          <a href="assets/glowink-renderer-demo.mp4">Download the renderer demo</a>.
+        </video>
+        <figcaption id="demo-caption">17-second silent demo rendered with GlowInk’s actual drawing engine and timer on a neutral teaching slide. The scene is rendered offscreen. Two red marks fade together, a new stroke restores them, and the group clears after the next pause.</figcaption>
+      </figure>
     </section>
 
     <section id="shortcuts" class="section split" aria-labelledby="keys-title">
@@ -95,6 +108,8 @@
       <details><summary>Can I draw over any app?</summary><p>You can draw over ordinary macOS windows. Some full-screen configurations and protected system surfaces may limit overlays.</p></details>
       <details><summary>Is it like an iPad note-taking app’s temporary laser pen?</summary><p>GlowInk brings a similar temporary highlighting workflow to the Mac desktop, where it can be used for presentation slides, PDF walkthroughs, and online teaching.</p></details>
       <details><summary>Can I customise the timeout and recover fading ink?</summary><p>Yes. Choose a timeout from 1 to 60 seconds or Unlimited. Press down during the fade to restore ink that is still present.</p></details>
+      <details><summary>How does GlowInk compare with DrawPen or Presentify?</summary><p>DrawPen is a cross-platform screen annotation tool. Presentify adds presentation aids such as spotlight and zoom. GlowInk is a free, MIT-licensed Mac app focused on glowing marks that fade together and come back if you resume drawing during the fade. <a href="https://drawpen.app/">DrawPen</a> · <a href="https://presentifyapp.com/">Presentify</a></p></details>
+      <details><summary>Can I use a graphics tablet?</summary><p>A tablet can work if its driver sends standard macOS pointer and drag events. Compatibility varies by model and driver. A mouse or trackpad also works.</p></details>
       <details><summary>Will it work on my MacBook?</summary><p>GlowInk 1.0.1 is built for ARM64 Macs running macOS 14 or later.</p></details>
     </section>
   </main>

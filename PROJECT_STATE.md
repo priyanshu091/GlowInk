@@ -41,3 +41,7 @@ One native AppKit colour panel now supplies custom colours to the shared pen set
 Drawing panels accept hover events in Drawing Mode and restore the native crosshair after AppKit dispatch. The non-key panels retain click-through behavior when disabled. A full-screen cross-process probe reproduced the old arrow and verified the updated crosshair, toolbar arrow, and Escape restoration. The original custom colour failure on physical picker interaction was not reproduced independently.
 
 [Version 1.0.1](https://github.com/priyanshu091/GlowInk/releases/tag/v1.0.1), build 6, ships the manually approved ARM64 packages from tagged commit `2d7c5dd`. The 31-test local release suite passed, including an 8.64 ms p95 eight-sample offscreen Retina benchmark. The [release PR](https://github.com/priyanshu091/GlowInk/pull/2) passed all 18 [hosted tests](https://github.com/priyanshu091/GlowInk/actions/runs/47701004003).
+
+## Launch preparation
+
+The launch documentation adds a PDF annotation walkthrough, tablet compatibility guidance, native renderer and timer demo, and an updated sitemap. The demo is rendered offscreen on a neutral sample slide. Capturing the live overlay requires macOS Screen Recording access. Community research, post drafts, and the promotion report are in ignored `release-drafts/`.
